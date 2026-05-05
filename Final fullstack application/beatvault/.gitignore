@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+dist/
+.DS_Store
+coverage/
+*.log
+server/node_modules/
+client/node_modules/
+client/dist/
+server/prisma/dev.db
