@@ -33,6 +33,7 @@ Example filter query:
 ## Features
 - Create, read, update, and delete sample records
 - Filter by genre, key, BPM range, and search text
+- Dynamic routing with sample details page (`/samples/:id`)
 - Responsive UI for desktop and mobile
 - Loading and error states for API operations
 
@@ -55,12 +56,14 @@ Create `server/.env`:
 ```env
 DATABASE_URL="your_postgres_connection_string"
 PORT=5000
+CORS_ORIGIN="http://localhost:5173"
 ```
 
 Generate Prisma client and run migrations:
 ```bash
 npm run prisma:generate
 npm run prisma:migrate
+npm run prisma:seed
 ```
 
 ### 3) Frontend setup
@@ -87,12 +90,29 @@ npm run dev:client
 ```
 
 ## Deployment
-1. Deploy backend first (Render or Railway).
-2. Set backend environment variables (`DATABASE_URL`, `PORT`).
-3. Run production migrations (`npm run prisma:deploy`).
-4. Deploy frontend on Vercel.
-5. Set frontend `VITE_API_URL` to deployed backend URL plus `/api`.
-6. Add both live links under the Live Demo section above.
+
+### Backend on Render (recommended)
+1. Push this repo to GitHub.
+2. In Render, choose **New + > Blueprint** and select this repository.
+3. Render will detect `render.yaml` and create the API service from `server/`.
+4. Set environment variables on Render:
+   - `DATABASE_URL` = your production Postgres URL
+   - `CORS_ORIGIN` = your Vercel frontend URL (for example `https://beatvault.vercel.app`)
+5. Deploy. Confirm health endpoint works:
+   - `https://<your-render-url>/api/health`
+
+### Frontend on Vercel
+1. Create a new Vercel project from the same repository.
+2. Set **Root Directory** to `client`.
+3. Add environment variable:
+   - `VITE_API_URL` = `https://<your-render-url>/api`
+4. Deploy. `client/vercel.json` is already configured for React Router rewrites.
+
+### Final deployment checklist
+- Backend is publicly reachable.
+- Frontend can create and fetch samples from the deployed API.
+- `README.md` has both live links filled in under **Live Demo**.
+- `CORS_ORIGIN` exactly matches your frontend URL.
 
 ## Version Control Notes
 Use clear commit messages and frequent commits throughout development. Suggested examples:

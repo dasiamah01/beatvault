@@ -15,6 +15,11 @@ export const createSample = async (payload) => {
   return data;
 };
 
+export const getSampleById = async (id) => {
+  const { data } = await api.get(`/samples/${id}`);
+  return data;
+};
+
 export const updateSample = async (id, payload) => {
   const { data } = await api.put(`/samples/${id}`, payload);
   return data;
